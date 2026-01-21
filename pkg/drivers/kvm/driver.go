@@ -89,6 +89,9 @@ type Driver struct {
 
 	// Extra Disks XML
 	ExtraDisksXML []string
+
+	// Whether to use route mode for network forwarding
+	NetworkForwardRoute bool
 }
 
 // NewDriver creates a new driver for a host

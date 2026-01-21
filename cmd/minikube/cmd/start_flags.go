@@ -73,6 +73,7 @@ const (
 	kvmGPU                  = "kvm-gpu"
 	kvmHidden               = "kvm-hidden"
 	kvmNUMACount            = "kvm-numa-count"
+	kvmNetworkForwardRoute  = "kvm-network-forward-route"
 	minikubeEnvPrefix       = "MINIKUBE"
 	installAddons           = "install-addons"
 	defaultDiskSize         = "20000mb"
@@ -259,6 +260,7 @@ func initDriverFlags() {
 	startCmd.Flags().Bool(kvmGPU, false, "Enable experimental NVIDIA GPU support in minikube")
 	startCmd.Flags().Bool(kvmHidden, false, "Hide the hypervisor signature from the guest in minikube (kvm2 driver only)")
 	startCmd.Flags().Int(kvmNUMACount, 1, "Simulate numa node count in minikube, supported numa node count range is 1-8 (kvm2 driver only)")
+	startCmd.Flags().Bool(kvmNetworkForwardRoute, false, "Use route mode for network forwarding instead of the default nat mode (kvm2 driver only)")
 
 	// virtualbox
 	startCmd.Flags().String(hostOnlyCIDR, "192.168.59.1/24", "The CIDR to be used for the minikube VM (virtualbox driver only)")
@@ -622,6 +624,7 @@ func generateNewConfigFromFlags(cmd *cobra.Command, k8sVersion string, rtime str
 		KVMGPU:                  viper.GetBool(kvmGPU),
 		KVMHidden:               viper.GetBool(kvmHidden),
 		KVMNUMACount:            viper.GetInt(kvmNUMACount),
+		KVMNetworkForwardRoute:  viper.GetBool(kvmNetworkForwardRoute),
 		APIServerPort:           viper.GetInt(apiServerPort),
 		DisableDriverMounts:     viper.GetBool(disableDriverMounts),
 		UUID:                    viper.GetString(uuid),
@@ -868,6 +871,7 @@ func updateExistingConfigFromFlags(cmd *cobra.Command, existing *config.ClusterC
 	updateStringFromFlag(cmd, &cc.KVMQemuURI, kvmQemuURI)
 	updateBoolFromFlag(cmd, &cc.KVMGPU, kvmGPU)
 	updateBoolFromFlag(cmd, &cc.KVMHidden, kvmHidden)
+	updateBoolFromFlag(cmd, &cc.KVMNetworkForwardRoute, kvmNetworkForwardRoute)
 	updateBoolFromFlag(cmd, &cc.DisableDriverMounts, disableDriverMounts)
 	updateStringFromFlag(cmd, &cc.UUID, uuid)
 	updateBoolFromFlag(cmd, &cc.NoVTXCheck, noVTXCheck)

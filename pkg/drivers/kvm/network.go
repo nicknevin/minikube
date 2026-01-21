@@ -37,6 +37,9 @@ import (
 const networkTmpl = `
 <network>
   <name>{{.Name}}</name>
+  {{- if .ForwardRoute}}
+  <forward mode='route'/>
+  {{- end}}
   <dns enable='no'/>
   {{- with .Parameters}}
   <ip address='{{.Gateway}}' netmask='{{.Netmask}}'>
@@ -49,7 +52,8 @@ const networkTmpl = `
 `
 
 type kvmNetwork struct {
-	Name string
+	Name         string
+	ForwardRoute bool
 	network.Parameters
 }
 
@@ -232,8 +236,9 @@ func (d *Driver) createNetwork() error {
 
 		// create the XML for the private network from our networkTmpl
 		tryNet := kvmNetwork{
-			Name:       d.PrivateNetwork,
-			Parameters: *subnet,
+			Name:         d.PrivateNetwork,
+			ForwardRoute: d.NetworkForwardRoute,
+			Parameters:   *subnet,
 		}
 		tmpl := template.Must(template.New("network").Parse(networkTmpl))
 		var networkXML bytes.Buffer

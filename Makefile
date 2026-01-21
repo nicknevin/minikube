@@ -1080,6 +1080,8 @@ get-dependency-version:
 _update-all:
 	@(cd hack && go run update/update_all/update_all.go)
 
+install: out/minikube
+	sudo install out/minikube /usr/local/bin
 
 # targets for tests on prow
 include ./hack/prow/prow.mk
